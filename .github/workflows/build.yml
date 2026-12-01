@@ -8,13 +8,14 @@ on:
   workflow_dispatch:
     inputs:
       build_environment:
-        description: Build image (macos-26 uses Xcode 26.6 as a compatibility fallback)
+        description: Build image (macos-26 variants use Xcode 26.6; Intel cannot run arm64 tests)
         type: choice
         required: true
         default: xcode-27
         options:
           - xcode-27
           - macos-26
+          - macos-26-intel
 
 permissions:
   contents: read
@@ -22,8 +23,8 @@ permissions:
 jobs:
   source-tarball:
     name: Source Tarball
-    # Project generation and source packaging do not need the Xcode 27 image.
-    runs-on: macos-26
+    # Avoid the arm64 capacity pool for project generation and source packaging.
+    runs-on: macos-26-intel
     outputs:
       marketing_version: ${{ steps.build_metadata.outputs.marketing_version }}
     steps:
@@ -111,7 +112,7 @@ jobs:
             artifact_prefix: ShichiZipZS
             target_arch: x86_64
     env:
-      DEVELOPER_DIR: ${{ inputs.build_environment == 'macos-26' && '/Applications/Xcode_26.6.app/Contents/Developer' || '/Applications/Xcode_27.2.app/Contents/Developer' }}
+      DEVELOPER_DIR: ${{ startsWith(inputs.build_environment, 'macos-26') && '/Applications/Xcode_26.6.app/Contents/Developer' || '/Applications/Xcode_27.2.app/Contents/Developer' }}
       MACOSX_DEPLOYMENT_TARGET: "14.0"
       XCODE_PROJECT: ShichiZip.xcodeproj
       XCODE_CONFIGURATION: Debug
@@ -257,7 +258,14 @@ jobs:
           if-no-files-found: error
           archive: false
 
+      - name: Record cross-compilation test limits
+        if: inputs.build_environment == 'macos-26-intel' && matrix.target_arch == 'arm64'
+        run: |
+          echo '### Apple Silicon runtime validation pending' >> "$GITHUB_STEP_SUMMARY"
+          echo 'This arm64 package was cross-compiled on Intel. Unit/UI execution was skipped because Intel cannot run arm64 applications. Validate the artifact on an Apple Silicon Mac.' >> "$GITHUB_STEP_SUMMARY"
+
       - name: Run unit tests
+        if: inputs.build_environment != 'macos-26-intel' || matrix.target_arch == 'x86_64'
         run: |
           derived_data_path="build/DerivedData/${{ matrix.scheme }}"
 
@@ -274,6 +282,7 @@ jobs:
             test
 
       - name: Run UI tests
+        if: inputs.build_environment != 'macos-26-intel' || matrix.target_arch == 'x86_64'
         run: |
           derived_data_path="build/DerivedData/${{ matrix.scheme }}"
 
