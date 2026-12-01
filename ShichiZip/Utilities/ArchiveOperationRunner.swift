@@ -9,6 +9,11 @@ extension SZArchive: @unchecked Sendable {}
 
 protocol ArchiveOperationPresentationResult {
     var archiveUpdateOutcomeForPresentation: SZArchiveUpdateOutcome? { get }
+    var privacyExportCompletion: PrivacyExportCompletion? { get }
+}
+
+extension ArchiveOperationPresentationResult {
+    var privacyExportCompletion: PrivacyExportCompletion? { nil }
 }
 
 extension SZArchiveUpdateOutcome: ArchiveOperationPresentationResult {
@@ -62,7 +67,8 @@ enum ArchiveOperationRunner {
 
             let updateOutcome = (value as? any ArchiveOperationPresentationResult)?
                 .archiveUpdateOutcomeForPresentation
-            await presenter.finishSuccessfully(updateOutcome: updateOutcome)
+            let privacyCompletion = (value as? any ArchiveOperationPresentationResult)?.privacyExportCompletion
+            await presenter.finishSuccessfully(updateOutcome: updateOutcome, privacyCompletion: privacyCompletion)
             return value
         } catch {
             presenter.finishWithFailure()

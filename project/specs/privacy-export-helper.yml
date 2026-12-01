@@ -1,0 +1,15 @@
+targets:
+  ShichiZipMetadataHelper:
+    type: tool
+    platform: macOS
+    sources:
+      - path: ../privacy-export-helper
+        excludes:
+          - test_helper.py
+    settings:
+      base:
+        PRODUCT_NAME: ShichiZipMetadataHelper
+        PRODUCT_BUNDLE_IDENTIFIER: ee.dawn.ShichiZip.MetadataHelper
+        MACOSX_DEPLOYMENT_TARGET: "14.0"
+        GCC_C_LANGUAGE_STANDARD: c11
+        SKIP_INSTALL: true

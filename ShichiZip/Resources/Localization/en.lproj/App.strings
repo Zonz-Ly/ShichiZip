@@ -165,6 +165,34 @@
 "app.panel.chooseArchives" = "Choose archive files to open in %@";
 "app.panel.selectFilesToCompress" = "Select files and folders to compress";
 
+"app.privacy.authorization" = "Metadata cleanup was not authorized or did not complete. No verified export was published.";
+"app.privacy.authorizationPrompt" = "ShichiZip needs permission to clear protected metadata from this new archive and its local report. Original files will not be changed.";
+"app.privacy.cancelled" = "Sharing export was cancelled.";
+"app.privacy.changed" = "An input changed during copying. Please try again when it is no longer being modified.";
+"app.privacy.cleanup" = "Temporary-file cleanup failed. An archive may already have been created; review the paths below.";
+"app.privacy.completed" = "Sharing archive created";
+"app.privacy.configuration" = "Sharing export requires new-archive mode, relative paths and keeping the source files.";
+"app.privacy.copy" = "Unable to prepare a complete working copy.";
+"app.privacy.destination" = "The destination folder is unavailable or changed during export.";
+"app.privacy.empty" = "No files remain after applying the sharing exclusions.";
+"app.privacy.exists" = "Sharing export requires a new archive name; an existing file will not be replaced.";
+"app.privacy.format" = "Sharing verification is not available for WIM image metadata. Choose another format.";
+"app.privacy.help" = "Remove macOS auxiliary files and metadata, normalize permissions and dates, use neutral top-level names, and scan for personal clues. A private report is saved beside the archive. Document contents are not changed.";
+"app.privacy.helperMissing" = "The metadata cleanup tool is missing from this app build. Export was not marked as cleaned.";
+"app.privacy.input" = "Select readable, non-overlapping files or folders and save the archive outside the selected folders.";
+"app.privacy.metadata" = "Unable to fully normalize file metadata. Export was not marked as cleaned.";
+"app.privacy.openReport" = "Open report";
+"app.privacy.parameters" = "Custom parameters may override the sharing policy. Clear the Parameters field to use this mode.";
+"app.privacy.report" = "Unable to save the private review report. Export is incomplete.";
+"app.privacy.reportHelp" = "Review the local report before sharing. It contains original paths and possible personal information; keep it private. Document contents may still identify you.";
+"app.privacy.sfx" = "Sharing verification does not support self-extracting executables. Turn off SFX to use this mode.";
+"app.privacy.special" = "Sharing export does not support devices, sockets or named pipes.";
+"app.privacy.split" = "Sharing verification does not yet support split volumes. Clear the volume size to use this mode.";
+"app.privacy.stream" = "This format stores a single file. Select one regular file or choose a multi-file archive format.";
+"app.privacy.summary" = "Included %ld items; excluded %ld items; found %ld candidate clues.";
+"app.privacy.toggle" = "Prepare for sharing";
+"app.privacy.verification" = "The archive did not pass sharing verification. No verified export was published.";
+
 "app.progress.cancelling" = "Cancelling…";
 "app.progress.completedWithWarnings" = "Completed with warnings";
 "app.progress.finalizing" = "Finalizing…";

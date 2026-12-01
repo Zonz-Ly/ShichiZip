@@ -1,3 +1,4 @@
+import AppKit
 import SwiftUI
 
 struct OperationProgressView: View {
@@ -5,7 +6,9 @@ struct OperationProgressView: View {
 
     var body: some View {
         Group {
-            if model.isTerminalWarning {
+            if let completion = model.privacyCompletion, !model.isTerminalWarning {
+                privacyResultView(completion)
+            } else if model.isTerminalWarning {
                 warningResultView
             } else {
                 activeProgressView
@@ -14,7 +17,7 @@ struct OperationProgressView: View {
         .frame(minWidth: 460)
         .background(Color(nsColor: .windowBackgroundColor))
         .onExitCommand {
-            if model.isTerminalWarning {
+            if model.isTerminalResult {
                 model.close()
             } else {
                 model.requestCancel()
@@ -84,6 +87,31 @@ struct OperationProgressView: View {
         }
         .padding(.horizontal, 20)
         .padding(.vertical, 16)
+    }
+
+    private func privacyResultView(_ completion: PrivacyExportCompletion) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text(SZL10n.string("app.privacy.completed"))
+                .font(.system(size: 13, weight: .semibold))
+                .accessibilityIdentifier("operationProgress.status")
+            Text(completion.summary)
+                .font(.system(size: 12))
+                .accessibilityIdentifier("operationProgress.privacySummary")
+            Text(SZL10n.string("app.privacy.reportHelp"))
+                .font(.system(size: 11))
+                .foregroundStyle(.secondary)
+            HStack {
+                Button(SZL10n.string("app.privacy.openReport")) {
+                    NSWorkspace.shared.open(completion.reportURL)
+                }
+                .accessibilityIdentifier("operationProgress.openPrivacyReport")
+                Spacer()
+                Button(SZL10n.string("common.close")) { model.close() }
+                    .keyboardShortcut(.defaultAction)
+                    .accessibilityIdentifier("operationProgress.close")
+            }
+        }
+        .padding(20)
     }
 
     private var progressBar: some View {

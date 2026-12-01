@@ -131,6 +131,10 @@ jobs:
           sudo xcode-select -s /Applications/Xcode_27.2.app/Contents/Developer
           xcodebuild -version
 
+      - name: Test metadata helper validation
+        # The helper tests never request administrator privileges.
+        run: python3 project/privacy-export-helper/test_helper.py
+
       - name: Build archive core artifacts
         run: |
           zig build lib \

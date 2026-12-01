@@ -82,10 +82,7 @@ final class AppQuickActionHandler {
                 _ = try await ArchiveOperationRunner.run(operationTitle: SZL10n.string("progress.compressing"),
                                                          parentWindow: nil)
                 { session in
-                    try SZArchive.create(atPath: result.archiveURL.path,
-                                         fromPaths: fileURLs.map(\.path),
-                                         settings: result.settings,
-                                         session: session)
+                    try ArchiveCreationService.create(from: fileURLs, result: result, session: session)
                 }
                 NSWorkspace.shared.selectFile(result.archiveURL.path, inFileViewerRootedAtPath: "")
             } catch {

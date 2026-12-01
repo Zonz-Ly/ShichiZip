@@ -3,6 +3,7 @@ import Cocoa
 struct CompressDialogResult {
     let settings: SZCompressionSettings
     let archiveURL: URL
+    var prepareForSharing = false
 }
 
 @MainActor
@@ -183,6 +184,8 @@ final class CompressDialogController: NSObject, NSTextFieldDelegate, NSComboBoxD
     }
 
     private func recordPreferences(from state: CompressDialogState) {
+        // The sharing preset must not overwrite the ordinary dialog defaults.
+        guard !state.prepareForSharing else { return }
         DialogPreferences.record(format: state.formatName,
                                  updateMode: state.updateMode,
                                  pathMode: state.pathMode,
@@ -383,6 +386,10 @@ final class CompressDialogController: NSObject, NSTextFieldDelegate, NSComboBoxD
 
     @objc func compressionSettingsChanged(_: Any?) {
         refreshOptionAvailability()
+    }
+
+    @objc func sharingModeChanged(_: Any?) {
+        contentController?.updateSharingMode()
     }
 
     @objc func createSFXToggled(_: Any?) {

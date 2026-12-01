@@ -302,10 +302,7 @@ class AppDelegate: NSObject, NSApplicationDelegate, FileManagerDocumentOpenRouti
                 _ = try await ArchiveOperationRunner.run(operationTitle: SZL10n.string("progress.compressing"),
                                                          parentWindow: parentWindow)
                 { session in
-                    try SZArchive.create(atPath: result.archiveURL.path,
-                                         fromPaths: sourceURLs.map(\.path),
-                                         settings: result.settings,
-                                         session: session)
+                    try ArchiveCreationService.create(from: sourceURLs, result: result, session: session)
                 }
                 NSWorkspace.shared.selectFile(result.archiveURL.path, inFileViewerRootedAtPath: "")
             } catch {

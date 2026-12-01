@@ -27,6 +27,7 @@ extension CompressDialogController {
         var deleteAfterCompression: Bool
         var advancedOptions: AdvancedOptionsState
         var showPassword: Bool
+        var prepareForSharing = false
 
         var formatName: String {
             format.codecName
@@ -105,7 +106,14 @@ extension CompressDialogController {
                                  effectiveAdvancedOptions.capabilities,
                                  settings)
 
-            return CompressDialogResult(settings: settings, archiveURL: archiveURL)
+            if state.prepareForSharing {
+                settings.updateMode = .add
+                settings.pathMode = .relativePaths
+                settings.deleteAfterCompression = false
+                try ArchiveCreationService.validatePrivacySettings(settings)
+            }
+            return CompressDialogResult(settings: settings, archiveURL: archiveURL,
+                                        prepareForSharing: state.prepareForSharing)
         }
     }
 

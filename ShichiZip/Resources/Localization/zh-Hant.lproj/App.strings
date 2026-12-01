@@ -164,6 +164,34 @@
 "app.panel.chooseArchives" = "選擇要在 %@ 中開啟的壓縮檔";
 "app.panel.selectFilesToCompress" = "選取要壓縮的檔案和資料夾";
 
+"app.privacy.authorization" = "中繼資料清理未獲授權或尚未完成，尚未發布已驗證的匯出檔案。";
+"app.privacy.authorizationPrompt" = "ShichiZip 需要權限來清除本次新歸檔與本地報告的受保護中繼資料，不會修改原始檔案。";
+"app.privacy.cancelled" = "分享匯出已取消。";
+"app.privacy.changed" = "輸入檔案在複製期間發生變動。請待檔案停止修改後重試。";
+"app.privacy.cleanup" = "暫存檔案清理失敗。歸檔可能已建立，請檢查下方路徑。";
+"app.privacy.completed" = "分享歸檔已建立";
+"app.privacy.configuration" = "分享匯出需要新建歸檔模式、相對路徑，並保留原始檔案。";
+"app.privacy.copy" = "無法建立完整的工作副本。";
+"app.privacy.destination" = "儲存資料夾無法存取，或在匯出期間發生變動。";
+"app.privacy.empty" = "套用分享排除規則後，沒有可打包的檔案。";
+"app.privacy.exists" = "分享匯出需要新的歸檔名稱，不會覆蓋既有檔案。";
+"app.privacy.format" = "尚無法驗證 WIM 映像的分享中繼資料，請選擇其他格式。";
+"app.privacy.help" = "移除 macOS 輔助檔案與中繼資料、統一權限與日期、使用中性頂層名稱，並掃描個人線索。私密檢查報告另存於歸檔旁，文件內容不改寫。";
+"app.privacy.helperMissing" = "此 App 版本缺少中繼資料清理工具，匯出未標記為清理成功。";
+"app.privacy.input" = "請選擇可讀取且範圍不重疊的檔案或資料夾，並將歸檔存於所選資料夾之外。";
+"app.privacy.metadata" = "無法完整統一檔案中繼資料，匯出未標記為清理成功。";
+"app.privacy.openReport" = "開啟報告";
+"app.privacy.parameters" = "自訂參數可能覆寫分享清理規則。請清空「參數」欄位後使用此模式。";
+"app.privacy.report" = "無法儲存私密檢查報告，匯出尚未完整完成。";
+"app.privacy.reportHelp" = "分享前請先檢查本地報告。報告包含原始路徑與可能的個人資訊，請勿直接分享。文件內容仍可能透露身分。";
+"app.privacy.sfx" = "分享驗證不支援自解壓執行檔。請關閉 SFX 後使用此模式。";
+"app.privacy.special" = "分享匯出不支援裝置檔案、通訊端或具名管道。";
+"app.privacy.split" = "分享驗證尚不支援分卷。請清空分卷大小後使用此模式。";
+"app.privacy.stream" = "此格式只能儲存單一檔案。請選擇一個一般檔案，或改用可容納多個檔案的格式。";
+"app.privacy.summary" = "已包含 %ld 個項目、排除 %ld 個項目，找到 %ld 項候選線索。";
+"app.privacy.toggle" = "分享前清理";
+"app.privacy.verification" = "歸檔未通過分享驗證，尚未發布已驗證的匯出檔案。";
+
 "app.progress.cancelling" = "正在取消…";
 "app.progress.completedWithWarnings" = "已完成，但有警告";
 "app.progress.finalizing" = "正在完成…";

@@ -135,6 +135,7 @@ extension CompressDialogController {
         let createSFXCheckbox: NSButton
         let excludeMacResourceFilesCheckbox: NSButton
         let excludeOfficeLockFilesCheckbox: NSButton
+        let prepareForSharingCheckbox: NSButton
         let openSharedCheckbox: NSButton
         let deleteAfterCheckbox: NSButton
         let dictionaryLabel: NSTextField

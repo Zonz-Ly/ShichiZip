@@ -11,6 +11,7 @@ The missing 7-Zip derivative intended for macOS.
 - One-click smart extraction that auto-picks the best destination and strips duplicate top-level folders.
 - Preview archives in Finder and files inside archives with Quick Look, without extracting.
 - Additional macOS-specific features, including stripping resource forks and best-effort integration with Finder.
+- An opt-in sharing mode that cleans archive metadata, uses neutral top-level names, and saves a private local review report.
 
 ## Install
 
@@ -34,6 +35,27 @@ If you want to install the nightly builds or get more rapid updates via Homebrew
 brew tap shichizip/tap
 brew install --cask shichizip # / shichizip-zs / shichizip@nightly / shichizip-zs@nightly
 ```
+
+## Prepare an archive for sharing
+
+Enable **Prepare for sharing** in the compression dialog, then compress normally.
+ShichiZip works on fresh copies, removes macOS auxiliary files and metadata,
+normalizes permissions and dates, uses names such as `Item-001`, and scans common
+text files and original paths for possible personal information. Original files
+and document contents are not changed.
+
+A private review report is saved beside the archive and can be opened from the
+completion window. Review it before sharing; the report itself contains original
+paths and possible personal information and should be kept private. The scan does
+not inspect existing archives or rewrite EXIF, PDF or Office author metadata.
+
+macOS may request administrator authentication to clear protected attributes from
+the newly created archive and report. Cancelling or failing this step prevents a
+verified-success export.
+
+Sharing mode currently excludes WIM, split volumes, SFX and custom writer
+parameters. Single-stream formats require one regular file. Ordinary compression
+remains available for those configurations when the switch is off.
 
 ## Build
 

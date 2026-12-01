@@ -165,6 +165,34 @@
 "app.panel.chooseArchives" = "选择要在 %@ 中打开的压缩包";
 "app.panel.selectFilesToCompress" = "选择要压缩的文件和文件夹";
 
+"app.privacy.authorization" = "元数据清理未获授权或尚未完成，尚未发布已验证的导出文件。";
+"app.privacy.authorizationPrompt" = "ShichiZip 需要权限来清除本次新归档与本地报告的受保护元数据，不会修改原始文件。";
+"app.privacy.cancelled" = "分享导出已取消。";
+"app.privacy.changed" = "输入文件在复制期间发生变动。请待文件停止修改后重试。";
+"app.privacy.cleanup" = "临时文件清理失败。归档可能已创建，请检查下方路径。";
+"app.privacy.completed" = "分享归档已创建";
+"app.privacy.configuration" = "分享导出需要新建归档模式、相对路径，并保留原始文件。";
+"app.privacy.copy" = "无法创建完整的工作副本。";
+"app.privacy.destination" = "保存文件夹无法访问，或在导出期间发生变动。";
+"app.privacy.empty" = "应用分享排除规则后，没有可打包的文件。";
+"app.privacy.exists" = "分享导出需要新的归档名称，不会覆盖现有文件。";
+"app.privacy.format" = "尚无法验证 WIM 映像的分享元数据，请选择其他格式。";
+"app.privacy.help" = "移除 macOS 辅助文件与元数据、统一权限与日期、使用中性顶层名称，并扫描个人线索。私密检查报告另存于归档旁，文件内容不改写。";
+"app.privacy.helperMissing" = "此 App 版本缺少元数据清理工具，导出未标记为清理成功。";
+"app.privacy.input" = "请选择可读取且范围不重叠的文件或文件夹，并将归档保存于所选文件夹之外。";
+"app.privacy.metadata" = "无法完整统一文件元数据，导出未标记为清理成功。";
+"app.privacy.openReport" = "打开报告";
+"app.privacy.parameters" = "自定义参数可能覆盖分享清理规则。请清空“参数”字段后使用此模式。";
+"app.privacy.report" = "无法保存私密检查报告，导出尚未完整完成。";
+"app.privacy.reportHelp" = "分享前请先检查本地报告。报告包含原始路径与可能的个人信息，请勿直接分享。文件内容仍可能透露身份。";
+"app.privacy.sfx" = "分享验证不支持自解压可执行文件。请关闭 SFX 后使用此模式。";
+"app.privacy.special" = "分享导出不支持设备文件、套接字或命名管道。";
+"app.privacy.split" = "分享验证尚不支持分卷。请清空分卷大小后使用此模式。";
+"app.privacy.stream" = "此格式只能存储单个文件。请选择一个普通文件，或改用可容纳多个文件的格式。";
+"app.privacy.summary" = "已包含 %ld 个项目、排除 %ld 个项目，找到 %ld 项候选线索。";
+"app.privacy.toggle" = "分享前清理";
+"app.privacy.verification" = "归档未通过分享验证，尚未发布已验证的导出文件。";
+
 "app.progress.cancelling" = "正在取消…";
 "app.progress.completedWithWarnings" = "已完成，但有警告";
 "app.progress.finalizing" = "正在完成…";

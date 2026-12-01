@@ -83,15 +83,15 @@ final class ArchiveOperationPresenter: NSObject, NSWindowDelegate {
         receive(session.snapshot())
     }
 
-    func finishSuccessfully(updateOutcome: SZArchiveUpdateOutcome?) async {
+    func finishSuccessfully(updateOutcome: SZArchiveUpdateOutcome?, privacyCompletion: PrivacyExportCompletion? = nil) async {
         guard !isFinished else { return }
         deferredPresentationTask?.cancel()
         deferredPresentationTask = nil
         endDockProgress()
-        model.complete(updateOutcome: updateOutcome)
+        model.complete(updateOutcome: updateOutcome, privacyCompletion: privacyCompletion)
         updateWindowSizeForContent()
 
-        if model.isTerminalWarning {
+        if model.isTerminalResult {
             showProgressIfNeeded()
             await withCheckedContinuation { continuation in
                 warningContinuation = continuation
@@ -115,7 +115,7 @@ final class ArchiveOperationPresenter: NSObject, NSWindowDelegate {
         if isDismissing {
             return true
         }
-        if model.isTerminalWarning {
+        if model.isTerminalResult {
             acknowledgeWarnings()
         } else {
             model.requestCancel()
@@ -143,7 +143,7 @@ final class ArchiveOperationPresenter: NSObject, NSWindowDelegate {
     private func updateWindowSizeForContent() {
         guard let window = windowController.window else { return }
         let targetSize: NSSize
-        if model.isTerminalWarning {
+        if model.isTerminalResult {
             let issueHeight = CGFloat(model.displayedIssues.count) * 36
             let height = min(
                 max(Self.warningResultMinimumHeight, 175 + issueHeight),
@@ -155,7 +155,7 @@ final class ArchiveOperationPresenter: NSObject, NSWindowDelegate {
         } else {
             targetSize = Self.standardContentSize
         }
-        window.minSize = model.isTerminalWarning
+        window.minSize = model.isTerminalResult
             ? NSSize(width: 500, height: Self.warningResultMinimumHeight)
             : NSSize(width: 460, height: 145)
         guard window.contentLayoutRect.size != targetSize else { return }
@@ -183,7 +183,7 @@ final class ArchiveOperationPresenter: NSObject, NSWindowDelegate {
             parent.beginSheet(window) { [weak self] _ in
                 MainActor.assumeIsolated {
                     guard let self, !self.isDismissing else { return }
-                    if self.model.isTerminalWarning {
+                    if self.model.isTerminalResult {
                         self.acknowledgeWarnings()
                     } else {
                         self.model.requestCancel()
@@ -199,7 +199,7 @@ final class ArchiveOperationPresenter: NSObject, NSWindowDelegate {
     }
 
     private func acknowledgeWarnings() {
-        guard model.isTerminalWarning else { return }
+        guard model.isTerminalResult else { return }
         dismiss()
         let continuation = warningContinuation
         warningContinuation = nil

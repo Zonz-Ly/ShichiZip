@@ -181,7 +181,7 @@ typedef NS_ENUM(NSInteger, SZCompressionTimePrecision) {
 };
 
 /// Compression settings for archive creation
-@interface SZCompressionSettings : NSObject
+@interface SZCompressionSettings : NSObject <NSCopying>
 @property (nonatomic) SZArchiveFormat format;
 @property (nonatomic) NSInteger levelValue;
 @property (nonatomic) SZCompressionMethod method;

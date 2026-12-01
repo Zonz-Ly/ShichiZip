@@ -8,6 +8,7 @@ extension CompressDialogController {
         private let controls: CompressDialogControls
         private(set) var state: CompressDialogState
         private let availableFormats: [FormatOption]
+        private var sharingDraft: (mac: NSControl.StateValue, delete: NSControl.StateValue, update: Int, path: Int)?
 
         var preferredFirstResponder: NSView {
             controls.archivePathField
@@ -175,6 +176,13 @@ extension CompressDialogController {
             excludeOfficeLockFilesCheckbox.toolTip = SZL10n.string("app.compress.excludeOfficeLockFilesHelp")
             excludeOfficeLockFilesCheckbox.setAccessibilityIdentifier("compress.excludeOfficeLockFiles")
 
+            let prepareForSharingCheckbox = NSButton(checkboxWithTitle: SZL10n.string("app.privacy.toggle"),
+                                                      target: owner, action: #selector(CompressDialogController.sharingModeChanged(_:)))
+            prepareForSharingCheckbox.state = initialState.prepareForSharing ? .on : .off
+            prepareForSharingCheckbox.toolTip = SZL10n.string("app.privacy.help")
+            prepareForSharingCheckbox.setAccessibilityHelp(SZL10n.string("app.privacy.help"))
+            prepareForSharingCheckbox.setAccessibilityIdentifier("compress.prepareForSharing")
+
             let advancedOptionsButton = NSButton(title: SZL10n.string("compress.options"),
                                                  target: owner,
                                                  action: #selector(CompressDialogController.showAdvancedOptions(_:)))
@@ -250,6 +258,7 @@ extension CompressDialogController {
                 createSFXCheckbox,
                 excludeMacResourceFilesCheckbox,
                 excludeOfficeLockFilesCheckbox,
+                prepareForSharingCheckbox,
                 openSharedCheckbox,
                 deleteAfterCheckbox,
                 advancedOptionsRow,
@@ -309,6 +318,7 @@ extension CompressDialogController {
                                               createSFXCheckbox: createSFXCheckbox,
                                               excludeMacResourceFilesCheckbox: excludeMacResourceFilesCheckbox,
                                               excludeOfficeLockFilesCheckbox: excludeOfficeLockFilesCheckbox,
+                                              prepareForSharingCheckbox: prepareForSharingCheckbox,
                                               openSharedCheckbox: openSharedCheckbox,
                                               deleteAfterCheckbox: deleteAfterCheckbox,
                                               dictionaryLabel: dictionaryLabel,
@@ -349,7 +359,34 @@ extension CompressDialogController {
                                         openSharedFiles: controls.openSharedCheckbox.state == .on,
                                         deleteAfterCompression: controls.deleteAfterCheckbox.state == .on,
                                         advancedOptions: advancedOptions,
-                                        showPassword: controls.showPasswordCheckbox.state == .on)
+                                        showPassword: controls.showPasswordCheckbox.state == .on,
+                                        prepareForSharing: controls.prepareForSharingCheckbox.state == .on)
+        }
+
+        func updateSharingMode() {
+            let enabled = controls.prepareForSharingCheckbox.state == .on
+            if enabled, sharingDraft == nil {
+                sharingDraft = (controls.excludeMacResourceFilesCheckbox.state, controls.deleteAfterCheckbox.state,
+                                controls.updateModePopup.indexOfSelectedItem, controls.pathModePopup.indexOfSelectedItem)
+                controls.excludeMacResourceFilesCheckbox.state = .on
+                controls.deleteAfterCheckbox.state = .off
+                if let index = CompressDialogController.updateModeOptions.firstIndex(where: { $0.value == .add }) {
+                    controls.updateModePopup.selectItem(at: index)
+                }
+                if let index = CompressDialogController.pathModeOptions.firstIndex(where: { $0.value == .relativePaths }) {
+                    controls.pathModePopup.selectItem(at: index)
+                }
+            } else if !enabled, let draft = sharingDraft {
+                controls.excludeMacResourceFilesCheckbox.state = draft.mac
+                controls.deleteAfterCheckbox.state = draft.delete
+                controls.updateModePopup.selectItem(at: draft.update)
+                controls.pathModePopup.selectItem(at: draft.path)
+                sharingDraft = nil
+            }
+            controls.excludeMacResourceFilesCheckbox.isEnabled = !enabled
+            controls.deleteAfterCheckbox.isEnabled = !enabled
+            controls.updateModePopup.isEnabled = !enabled
+            controls.pathModePopup.isEnabled = !enabled
         }
 
         func currentPasswordValue() -> String {

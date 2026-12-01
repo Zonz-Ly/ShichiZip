@@ -374,6 +374,17 @@ static SZOperationSessionFactory SZDefaultSessionFactory;
     [self scheduleSnapshotDelivery];
 }
 
+- (void)beginCancellablePhase:(SZOperationPhase)phase {
+    {
+        SZ_SCOPED_LOCK(_stateLock);
+        _cancellationAllowed = YES;
+        if (!_cancellationRequested) {
+            _phase = phase;
+        }
+    }
+    [self scheduleSnapshotDelivery];
+}
+
 - (void)finishUserInteraction {
     {
         SZ_SCOPED_LOCK(_stateLock);

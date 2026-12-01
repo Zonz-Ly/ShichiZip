@@ -49,6 +49,45 @@
 @end
 
 @implementation SZCompressionSettings
+- (id)copyWithZone:(NSZone*)zone {
+    SZCompressionSettings* copy = [[[self class] allocWithZone:zone] init];
+#define SZ_COPY_SETTING(property) copy.property = self.property
+    SZ_COPY_SETTING(format);
+    SZ_COPY_SETTING(levelValue);
+    SZ_COPY_SETTING(method);
+    SZ_COPY_SETTING(updateMode);
+    SZ_COPY_SETTING(pathMode);
+    SZ_COPY_SETTING(encryption);
+    SZ_COPY_SETTING(password);
+    SZ_COPY_SETTING(methodName);
+    SZ_COPY_SETTING(parameters);
+    SZ_COPY_SETTING(memoryUsage);
+    SZ_COPY_SETTING(splitVolumes);
+    SZ_COPY_SETTING(encryptFileNames);
+    SZ_COPY_SETTING(solidMode);
+    SZ_COPY_SETTING(dictionarySize);
+    SZ_COPY_SETTING(wordSize);
+    SZ_COPY_SETTING(numThreads);
+    SZ_COPY_SETTING(splitVolumeSize);
+    SZ_COPY_SETTING(createSFX);
+    SZ_COPY_SETTING(openSharedFiles);
+    SZ_COPY_SETTING(deleteAfterCompression);
+    SZ_COPY_SETTING(excludeMacResourceFiles);
+    SZ_COPY_SETTING(excludeOfficeLockFiles);
+    SZ_COPY_SETTING(storeSymbolicLinks);
+    SZ_COPY_SETTING(storeHardLinks);
+    SZ_COPY_SETTING(storeAlternateDataStreams);
+    SZ_COPY_SETTING(storeFileSecurity);
+    SZ_COPY_SETTING(preserveSourceAccessTime);
+    SZ_COPY_SETTING(storeModificationTime);
+    SZ_COPY_SETTING(storeCreationTime);
+    SZ_COPY_SETTING(storeAccessTime);
+    SZ_COPY_SETTING(setArchiveTimeToLatestFile);
+    SZ_COPY_SETTING(timePrecision);
+#undef SZ_COPY_SETTING
+    return copy;
+}
+
 - (instancetype)init {
     if ((self = [super init])) {
         _format = SZArchiveFormat7z;

@@ -5,6 +5,7 @@
 
 #import "../Bridge/SZArchive.h"
 #import "../Bridge/SZOperationSession.h"
+#import "../Bridge/SZPrivacyExportHelperIdentity.h"
 #import "../Dialogs/SZDialogPresenter.h"
 #import "../Dialogs/SZModalDialogController.h"
 #import "../Dialogs/SZPasswordField.h"

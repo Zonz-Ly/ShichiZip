@@ -138,6 +138,9 @@ typedef SZOperationSession* _Nonnull (^SZOperationSessionFactory)(void);
 - (void)requestCancel;
 - (void)clearCancellationRequest;
 - (void)beginFinalizing;
+/// Resume cancellable work after committing an intermediate temporary artifact.
+/// A pending cancellation is preserved. Do not call during an active commit.
+- (void)beginCancellablePhase:(SZOperationPhase)phase;
 - (void)prepareForUserInteraction;
 - (void)finishUserInteraction;
 - (SZOperationSnapshot*)snapshot;

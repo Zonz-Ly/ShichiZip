@@ -11,6 +11,7 @@ final class OperationProgressModel {
     enum CompletionState: Equatable {
         case running
         case completedWithWarnings
+        case completedWithReport
     }
 
     private nonisolated static let snapshotUpdateInterval: Duration = .milliseconds(200)
@@ -21,6 +22,7 @@ final class OperationProgressModel {
     private(set) var completionState = CompletionState.running
     private(set) var speedBytesPerSecond: Double?
     private(set) var updateOutcome: SZArchiveUpdateOutcome?
+    private(set) var privacyCompletion: PrivacyExportCompletion?
 
     @ObservationIgnored var closeAction: (() -> Void)?
 
@@ -82,12 +84,15 @@ final class OperationProgressModel {
         self.snapshot = snapshot
     }
 
-    func complete(updateOutcome: SZArchiveUpdateOutcome?) {
+    func complete(updateOutcome: SZArchiveUpdateOutcome?, privacyCompletion: PrivacyExportCompletion? = nil) {
         let finalSnapshot = session.snapshot()
         apply(finalSnapshot)
         self.updateOutcome = updateOutcome
+        self.privacyCompletion = privacyCompletion
         if finalSnapshot.totalIssueCount > 0 || updateOutcome?.hasWarnings == true {
             completionState = .completedWithWarnings
+        } else if privacyCompletion != nil {
+            completionState = .completedWithReport
         }
     }
 
@@ -105,6 +110,10 @@ final class OperationProgressModel {
         completionState == .completedWithWarnings
     }
 
+    var isTerminalResult: Bool {
+        isTerminalWarning || completionState == .completedWithReport
+    }
+
     var isCancelEnabled: Bool {
         completionState == .running
             && snapshot.isCancellationAllowed
@@ -112,6 +121,9 @@ final class OperationProgressModel {
     }
 
     var phaseText: String {
+        if completionState == .completedWithReport {
+            return SZL10n.string("app.privacy.completed")
+        }
         if isTerminalWarning {
             return SZL10n.string("app.progress.completedWithWarnings")
         }
@@ -148,7 +160,7 @@ final class OperationProgressModel {
     }
 
     var displayTitle: String {
-        if isTerminalWarning {
+        if isTerminalResult {
             return phaseText
         }
 

@@ -2,6 +2,14 @@ targets:
   ShichiZip:
     type: application
     platform: macOS
+    preBuildScripts: &record_privacy_helper_digest
+      - name: Record Metadata Helper Digest
+        script: sh "${SRCROOT}/project/scripts/generate-privacy-helper-digest.sh"
+        basedOnDependencyAnalysis: true
+        inputFiles:
+          - $(BUILT_PRODUCTS_DIR)/ShichiZipMetadataHelper
+        outputFiles:
+          - $(DERIVED_FILE_DIR)/PrivacyExportMetadataHelperHash.h
     postBuildScripts: &generate_build_metadata
       - name: Generate Build Metadata
         basedOnDependencyAnalysis: false
@@ -24,6 +32,12 @@ targets:
         embed: true
       - target: ShichiZipArchiveCore
         embed: true
+      - target: ShichiZipMetadataHelper
+        link: false
+        embed: true
+        codeSign: false # Keep the already-signed target's bytes identical to the compiled digest.
+        copy:
+          destination: executables
       - target: ShichiZipRevealInFileManagerAction
         embed: true
       - target: ShichiZipOpenInShichiZipAction
@@ -42,6 +56,7 @@ targets:
           CLANG_CXX_LANGUAGE_STANDARD: c++23
           SWIFT_OBJC_BRIDGING_HEADER: ShichiZip/App/ShichiZip-Bridging-Header.h
           HEADER_SEARCH_PATHS:
+            - $(DERIVED_FILE_DIR)
             - $(PROJECT_DIR)/$(SEVENZ_VENDOR_ROOT)
             - $(PROJECT_DIR)/$(SEVENZ_VENDOR_ROOT)/CPP
             - $(PROJECT_DIR)/$(SEVENZ_VENDOR_ROOT)/C
@@ -54,6 +69,7 @@ targets:
             - -Xlinker
             - ShichiZipLocalization
           MACOSX_DEPLOYMENT_TARGET: "14.0"
+          COPY_PHASE_STRIP: NO # The helper must be copied byte-for-byte; Release targets are already stripped.
           GENERATE_INFOPLIST_FILE: false
           CLANG_ENABLE_OBJC_ARC: true
           CLANG_WARN_DOCUMENTATION_COMMENTS: false
@@ -162,6 +178,7 @@ targets:
   ShichiZipZS:
     type: application
     platform: macOS
+    preBuildScripts: *record_privacy_helper_digest
     postBuildScripts: *generate_build_metadata
     sources: *app_sources
     dependencies:
@@ -172,6 +189,12 @@ targets:
         embed: true
       - target: ShichiZipZSArchiveCore
         embed: true
+      - target: ShichiZipMetadataHelper
+        link: false
+        embed: true
+        codeSign: false
+        copy:
+          destination: executables
       - target: ShichiZipZSRevealInFileManagerAction
         embed: true
       - target: ShichiZipZSOpenInShichiZipAction

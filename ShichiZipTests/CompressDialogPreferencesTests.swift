@@ -1,3 +1,4 @@
+import AppKit
 import Foundation
 import XCTest
 #if SHICHIZIP_ZS_VARIANT
@@ -8,6 +9,29 @@ import XCTest
 
 @MainActor
 final class CompressDialogPreferencesTests: XCTestCase {
+    func testSharingSwitchIsPerExportAndDoesNotChangeOrdinaryMetadataSettings() throws {
+        let defaults = try makeIsolatedDefaults()
+        let sourceURL = try makeSourceFile(named: "sharing.txt")
+        let dialog = CompressDialogController(sourceURLs: [sourceURL], preferenceDefaults: defaults)
+        let content = dialog.prepareContentController()
+        XCTAssertFalse(try dialog.commitCurrentSelectionForTesting().prepareForSharing)
+        let toggle = try XCTUnwrap(findSharingToggle(in: content.accessoryView))
+        toggle.state = .on
+        let result = try dialog.commitCurrentSelectionForTesting()
+        XCTAssertTrue(result.prepareForSharing)
+        XCTAssertEqual(result.settings.storeModificationTime, .notDefined)
+        let reopened = CompressDialogController(sourceURLs: [sourceURL], preferenceDefaults: defaults)
+        _ = reopened.prepareContentController()
+        XCTAssertFalse(try reopened.commitCurrentSelectionForTesting().prepareForSharing)
+    }
+
+    private func findSharingToggle(in view: NSView) -> NSButton? {
+        if let button = view as? NSButton, button.accessibilityIdentifier() == "compress.prepareForSharing" {
+            return button
+        }
+        return view.subviews.lazy.compactMap { findSharingToggle(in: $0) }.first
+    }
+
     func testSecondDialogPreservesSevenZipMethodAndCodecOptions() throws {
         let defaults = try makeIsolatedDefaults()
         let sourceURL = try makeSourceFile(named: "sample.txt")

@@ -9,6 +9,22 @@ import XCTest
 
 @MainActor
 final class OperationProgressModelTests: XCTestCase {
+    func testSharingCompletionKeepsResultOpenWithoutReportingWarningsOrAllowingCancel() {
+        let session = SZOperationSession()
+        let model = OperationProgressModel(operationTitle: "Compressing", initialFileName: nil, session: session)
+        let report = PrivacyExportCompletion(reportURL: URL(fileURLWithPath: "/tmp/local-report.txt"), summary: "Reviewed")
+        model.complete(updateOutcome: nil, privacyCompletion: report)
+        XCTAssertTrue(model.isTerminalResult)
+        XCTAssertFalse(model.isTerminalWarning)
+        XCTAssertFalse(model.isCancelEnabled)
+        XCTAssertEqual(model.displayTitle, SZL10n.string("app.privacy.completed"))
+        var closed = false
+        model.closeAction = { closed = true }
+        model.close()
+        XCTAssertTrue(closed)
+        XCTAssertEqual(model.privacyCompletion?.reportURL, report.reportURL)
+    }
+
     func testDisplayTitleUsesOneLineAndOnlyTransientPhaseOverridesOperation() {
         let session = SZOperationSession()
         let model = OperationProgressModel(
