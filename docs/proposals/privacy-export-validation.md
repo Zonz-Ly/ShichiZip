@@ -113,6 +113,19 @@ this environment; do not represent the standalone harness results as those suite
   supported filesystem variations, disk-full cases and the remaining race fixtures.
 - Obtain human review before submitting the PR.
 
+### CI follow-up (2026-12-02)
+
+The initial Xcode 27 and macOS 26 arm64 jobs could not acquire hosted runners.
+The manual workflow now offers an Intel macOS 26 / Xcode 26.6 fallback; arm64
+packages are cross-compiled there and their runtime tests are explicitly skipped.
+
+[The Intel run](https://github.com/Zonz-Ly/ShichiZip/actions/runs/46735311927)
+built the archive cores and passed helper validation, then all four app builds
+failed because the Quick Look extensions also compiled the app-only helper
+identity implementation without its generated header. The shared preview source
+list now excludes that implementation. Generated-project membership was checked
+for both app and preview variants; a complete successful app build is still pending.
+
 ## Preparation baseline
 
 - Fork `main` was fast-forwarded by 11 commits to match the upstream baseline.

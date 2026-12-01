@@ -24,6 +24,8 @@ targets:
           - "SZArchive+Benchmark.mm"
           - "SZArchive+CompressionEstimate.mm"
           - "SZArchive+Mutation.mm"
+          # Helper authorization belongs to the app, whose build creates its digest header.
+          - "SZPrivacyExportHelperIdentity.m"
       - &archive_preview_log_source
         path: ../../ShichiZip/Utilities/SZLog.swift
       - &archive_preview_objc_log_source
