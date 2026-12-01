@@ -6,6 +6,15 @@ on:
       - main
   pull_request:
   workflow_dispatch:
+    inputs:
+      build_environment:
+        description: Build image (macos-26 uses Xcode 26.6 as a compatibility fallback)
+        type: choice
+        required: true
+        default: xcode-27
+        options:
+          - xcode-27
+          - macos-26
 
 permissions:
   contents: read
@@ -13,7 +22,8 @@ permissions:
 jobs:
   source-tarball:
     name: Source Tarball
-    runs-on: xcode-27
+    # Project generation and source packaging do not need the Xcode 27 image.
+    runs-on: macos-26
     outputs:
       marketing_version: ${{ steps.build_metadata.outputs.marketing_version }}
     steps:
@@ -70,7 +80,7 @@ jobs:
   macos-build:
     name: Build and Test (${{ matrix.artifact_prefix }}, ${{ matrix.target_arch }})
     needs: source-tarball
-    runs-on: xcode-27
+    runs-on: ${{ inputs.build_environment || 'xcode-27' }}
     environment: development
     strategy:
       fail-fast: false
@@ -101,6 +111,7 @@ jobs:
             artifact_prefix: ShichiZipZS
             target_arch: x86_64
     env:
+      DEVELOPER_DIR: ${{ inputs.build_environment == 'macos-26' && '/Applications/Xcode_26.6.app/Contents/Developer' || '/Applications/Xcode_27.2.app/Contents/Developer' }}
       MACOSX_DEPLOYMENT_TARGET: "14.0"
       XCODE_PROJECT: ShichiZip.xcodeproj
       XCODE_CONFIGURATION: Debug
@@ -126,9 +137,9 @@ jobs:
           version: 0.17.0
           cache-key: ${{ matrix.zig_variant }}-${{ matrix.zig_target }}
 
-      - name: Select Xcode 27.2
+      - name: Select build toolchain
         run: |
-          sudo xcode-select -s /Applications/Xcode_27.2.app/Contents/Developer
+          sudo xcode-select -s "$DEVELOPER_DIR"
           xcodebuild -version
 
       - name: Test metadata helper validation
